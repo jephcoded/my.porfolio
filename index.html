@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jephdev</title>
+  <meta name="description" content="Jephthah — Frontend Developer, 3D Logo Designer, and Ghostwriter." />
+  <style>
+    :root{
+      --bg:#0a0a0a;         /* near-black */
+      --bg-2:#111;          /* dark gray */
+      --card:#161616;       /* card surface */
+      --line:#222;          /* subtle borders */
+      --text:#f5f5f5;       /* primary text */
+      --muted:#b5b5b5;      /* secondary text */
+      --accent:#e5e5e5;     /* light accents */
+      --shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;scroll-behavior:smooth}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}/* ===== NAV ===== */
+.nav{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(10,10,10,.9), rgba(10,10,10,.7));backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+
+/* 3D LOGO (CSS cube) */
+.logo{display:flex;align-items:center;gap:12px}
+.cube{position:relative;width:34px;height:34px;transform-style:preserve-3d;animation:spin 10s linear infinite}
+.cube div{position:absolute;inset:0;background:linear-gradient(145deg,#1f1f1f,#0e0e0e);border:1px solid #2a2a2a;box-shadow:var(--shadow)}
+.cube .front{transform:translateZ(17px)}
+.cube .back{transform:rotateY(180deg) translateZ(17px)}
+.cube .right{transform:rotateY(90deg) translateZ(17px)}
+.cube .left{transform:rotateY(-90deg) translateZ(17px)}
+.cube .top{transform:rotateX(90deg) translateZ(17px)}
+.cube .bottom{transform:rotateX(-90deg) translateZ(17px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.logo-title{font-weight:700;letter-spacing:.4px}
+.logo-sub{font-size:12px;color:var(--muted)}
+
+.menu{display:flex;gap:18px;align-items:center}
+.menu a{padding:8px 10px;border-radius:10px;color:var(--muted)}
+.menu a:hover{background:var(--card);color:var(--text)}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px}
+
+/* ===== HERO ===== */
+.hero{max-width:1200px;margin:0 auto;padding:80px 20px 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.eyebrow{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--muted);font-size:12px}
+.title{font-size:clamp(32px,5vw,56px);line-height:1.1;margin:16px 0 10px}
+.title .fade{color:#d9d9d9}
+.lead{color:var(--muted);font-size:clamp(14px,2.2vw,18px)}
+.cta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);transition:.2s}
+.btn.primary{background:var(--text);color:#111}
+.btn:hover{transform:translateY(-2px)}
+
+.hero-card{background:radial-gradient(1000px 400px at 70% -10%, rgba(255,255,255,.06), transparent 40%), var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{background:#121212;border:1px solid var(--line);padding:14px;border-radius:14px}
+.stat h4{margin:0 0 6px;font-size:14px;color:var(--muted)}
+.stat p{margin:0;font-weight:700}
+
+/* ===== SECTIONS ===== */
+section{max-width:1200px;margin:0 auto;padding:64px 20px}
+.section-title{font-size:24px;margin:0 0 18px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.card-body{padding:16px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:12px}
+
+/* About */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about-img{border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.skill{border:1px solid var(--line);background:#121212;color:var(--muted);padding:8px 10px;border-radius:10px;font-size:12px}
+
+/* Projects */
+.project-img{aspect-ratio:16/10;background:linear-gradient(180deg,#1c1c1c,#0e0e0e);display:grid;place-items:center}
+.project-img span{color:#8a8a8a;font-weight:700;letter-spacing:1px}
+.project:hover{transform:translateY(-4px)}
+.project{transition:.2s}
+
+/* Services */
+.service-icon{font-size:28px;margin-bottom:10px;color:#cfcfcf}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.contact form{display:grid;gap:12px}
+.input, textarea{width:100%;background:#101010;border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:12px;outline:none}
+textarea{min-height:130px;resize:vertical}
+.notice{font-size:12px;color:var(--muted)}
+.success,.error{display:none;margin-top:8px;font-size:14px}
+.success{color:#b7f5c2}
+.error{color:#ffb4b4}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:28px 20px;color:var(--muted);text-align:center}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width: 960px){
+  .hero{grid-template-columns:1fr;gap:22px;padding-top:50px}
+  .about-wrap, .contact{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .menu{display:none;position:absolute;top:60px;right:14px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;flex-direction:column;padding:10px;box-shadow:var(--shadow)}
+  .menu.show{display:flex}
+  .menu-btn{display:inline-flex}
+}
+@media (max-width: 640px){
+  .grid-3{grid-template-columns:1fr}
+}
+
+  </style>
+</head>
+<body>
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="cube" aria-hidden="true">
+          <div class="front"></div><div class="back"></div><div class="right"></div>
+          <div class="left"></div><div class="top"></div><div class="bottom"></div>
+        </div>
+        <div>
+          <div class="logo-title">Jephdev</div>
+          <div class="logo-sub">Dev • 3D Logos • Writing</div>
+        </div>
+      </div>
+      <button class="menu-btn" id="menuBtn">Menu</button>
+      <div class="menu" id="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>  <!-- ===== HERO ===== -->  <header id="home" class="hero">
+    <div>
+      <span class="eyebrow">Based in Nigeria • Available for freelance</span>
+      <h1 class="title reveal">Hi, I’m <span class="fade">Jephthah</span><br/>Frontend Developer, 3D Logo Designer & Ghostwriter.</h1>
+      <p class="lead reveal">I build responsive, elegant web experiences, craft clean brand marks in 3D style, and write engaging copy that converts. All in a minimal black & gray aesthetic.</p>
+      <div class="cta-row reveal">
+        <a href="#projects" class="btn primary">View my work</a>
+        <a href="#contact" class="btn">Contact me</a>
+      </div>
+    </div>
+    <aside class="hero-card reveal">
+      <div class="hero-grid">
+        <div class="stat"><h4>Stack</h4><p>HTML • CSS • JS</p></div>
+        <div class="stat"><h4>Design</h4><p>3D Logos • Figma</p></div>
+        <div class="stat"><h4>Writing</h4><p>eBooks • Web Copy</p></div>
+        <div class="stat"><h4>Social</h4><p>@codewith.jeph</p></div>
+      </div>
+    </aside>
+  </header>  <!-- ===== ABOUT ===== -->  <section id="about">
+    <h2 class="section-title">About</h2>
+    <p class="muted">A quick snapshot of who I am and what I love building.</p>
+    <div class="about-wrap reveal">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop" alt="Jephthah portrait placeholder"/>
+      </div>
+      <div>
+        <h3>Hi! I’m Jephthah 👋</h3>
+        <p>I’m a frontend developer focused on clean UI and smooth interactions, a 3D logo designer who loves depth, shadows and minimal marks, and a ghostwriter who turns ideas into crisp, readable stories.</p>
+        <div class="skills">
+          <span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span>
+          <span class="skill">Responsive UI</span><span class="skill">3D Logo</span><span class="skill">Figma</span>
+          <span class="skill">Copywriting</span><span class="skill">eBook Writing</span>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- ===== PROJECTS ===== -->  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="muted">A few highlights. Ask for a full list if you want more.</p>
+    <div class="grid grid-3">
+      <article class="card project reveal">
+        <div class="project-img"><span>DOJO BLOG</span></div>
+        <div class="card-body">
+          <div class="pill">Frontend</div>
+          <h3>Dojo Blog</h3>
+          <p class="muted">A clean blog interface with routing and responsive cards.</p>
+          <a href="#" class="btn" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="project-img"><span>3D LOGO</span></div>
+        <div class="card-body">
+          <div class="pill">Brand • 3D</div>
+          <h3>Monogram 3D</h3>
+          <p class="muted">Minimal monogram with depth & soft shadows for a tech brand.</p>
+          <a href="#" class="btn" target="_blank" rel="noopener">See Shots</a>
+        </div>
+      </article>
+      <article class="card project reveal">
+        <div class="project-img"><span>WRITING</span></div>
+        <div class="card-body">
+          <div class="pill">Ghostwriting</div>
+          <h3>Short Story Set</h3>
+          <p class="muted">Tight 1,000–1,500 word pieces for social content & newsletters.</p>
+          <a href="#" class="btn" target="_blank" rel="noopener">Read Sample</a>
+        </div>
+      </article>
+    </div>
+  </section>  <!-- ===== SERVICES ===== -->  <section id="services">
+    <h2 class="section-title">Services</h2>
+    <p class="muted">Pick what you need — or mix them for a full package.</p>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="service-icon">🖥</div>
+          <h3>Frontend Websites</h3>
+          <p class="muted">Responsive, fast, and minimal sites with animations and clean structure.</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="service-icon">🎨</div>
+          <h3>3D Logo Design</h3>
+          <p class="muted">Depth, shadows, and simple forms that feel premium in black & gray.</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-body">
+          <div class="service-icon">✍</div>
+          <h3>Ghostwriting</h3>
+          <p class="muted">Blog posts, short stories, product copy — your voice, polished.</p>
+        </div>
+      </div>
+    </div>
+  </section>  <!-- ===== CONTACT (FORMSPREE) ===== -->  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p class="muted">Tell me a bit about your project. I’ll reply quickly.</p><div class="contact reveal">
+  <form id="contactForm" action="https://formspree.io/f/xgvzqekp" method="POST" class="card" novalidate>
+    <div class="card-body">
+      <label>
+        <span class="muted">Name</span>
+        <input class="input" type="text" name="name" placeholder="Your name" required />
+      </label>
+      <label>
+        <span class="muted">Email</span>
+        <input class="input" type="email" name="email" placeholder="you@example.com" required />
+      </label>
+      <label>
+        <span class="muted">Message</span>
+        <textarea class="input" name="message" placeholder="What would you like to build?" required></textarea>
+      </label>
+      <input type="hidden" name="_subject" value="New portfolio inquiry" />
+      <button class="btn primary" type="submit">Send Message</button>
+            <p id="success" class="success">✅ Message sent. I’ll get back to you soon.</p>
+      <p id="error" class="error">❌ Something went wrong. Please try again.</p>
+    </div>
+  </form>
+
+  <aside class="card">
+    <div class="card-body">
+      <h3>Quick Links</h3>
+      <p class="muted">Prefer DMs? Reach me here too:</p>
+      <ul>
+        <li>Instagram: <span class="muted">@codewith.jeph</span></li>
+        <li>Email: <span class="muted">jephcoding@gmail.com</span></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+  </section>  <footer>© 2025 Jephthah • Minimal black & gray • Built with HTML, CSS & JS</footer>  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn?.addEventListener('click', ()=> menu.classList.toggle('show'));
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); observer.unobserve(e.target);} })
+    },{threshold:.14});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+    // Formspree enhanced UX (AJAX submit)
+    const form = document.getElementById('contactForm');
+    const ok = document.getElementById('success');
+    const fail = document.getElementById('error');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      ok.style.display = 'none';
+      fail.style.display = 'none';
+      const data = new FormData(form);
+      try{
+        const res = await fetch(form.action, { method:'POST', body:data, headers:{ 'Accept':'application/json' } });
+        if(res.ok){
+          form.reset();
+          ok.style.display = 'block';
+          setTimeout(()=> ok.style.display='none', 4000);
+        }else{
+          fail.style.display = 'block';
+          setTimeout(()=> fail.style.display='none', 4000);
+        }
+      }catch(err){
+        fail.style.display = 'block';
+        setTimeout(()=> fail.style.display='none', 4000);
+      }
+    });
+  </script></body>
+</html>
